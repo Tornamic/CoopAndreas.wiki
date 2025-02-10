@@ -11,7 +11,7 @@ This document provides detailed information about each opcode, its purpose, and 
 - **Description**: Adds a chat message to the local player, does not send to other players, useful for debugging
 - **Parameters**:  
   - `%1s%` - **Message content** (string, max length: 127 characters)
-- **Note**: Color embedding formats **{RRGGBB}** or **{RRGGBBAA}** can be used when applicable
+- **Note**: Color embedding formats `{RRGGBB}` or `{RRGGBBAA}` can be used when applicable
 - **Example**:  
   ```c
   0F00: coop_add_chat_message "Hello World! {FF0000}Red {0000FF}Blue {FFFFFF66}Semitransparent {FFFFFF00}Invisible"
