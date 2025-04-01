@@ -7,23 +7,61 @@ This document provides detailed information about each opcode, its purpose, and 
 
 ## Opcodes
 
-### 0F00: `coop_add_chat_message`
+### 1D00:
+- **Name**: `Coop.AddChatMessage`
 - **Description**: Adds a chat message to the local player, does not send to other players, useful for debugging
-- **Parameters**:  
+- **Input**:  
   - `%1s%` - **Message content** (string, max length: 127 characters)
 - **Note**: Color embedding formats `{RRGGBB}` or `{RRGGBBAA}` can be used when applicable
 - **Example**:  
-  ```c
-  0F00: coop_add_chat_message "Hello World! {FF0000}Red {0000FF}Blue {FFFFFF66}Semitransparent {FFFFFF00}Invisible"
+  ```csharp
+  Coop.AddChatMessage("Hello World! {FF0000}Red {0000FF}Blue {FFFFFF66}Semitransparent {FFFFFF00}Invisible")
   ```
-// TODO: document every opcode
 
-0F01: coop_get_network_player %1d% ped_handle_to %2d%
+### 1D01:
+- **Name**: `Coop.GetNetworkPlayerChar`
+- **Description**: Returns the actor of a network player by the network player id
+- **Input**:  
+  - `%1d%` - **Network player id** (int)
+- **Output**:
+  - `%2d%` - **Player character (aka actor aka ped)** (Char)
+- **Example**:  
+  ```csharp
+  int character = Coop.GetNetworkPlayerChar(0)
+  Char.SetCoordinates(character, 954.7896, -1100.557, 23.7927)
+  Task.GoStraightToCoord(character, 970.9996, -1104.479, 23.8896, MoveState.Run, 10000)
+  ```
 
-0F02: coop_collect_network_players_for_the_mission %1d% %2d% %3d%
+### 1D02:
+- **Name**: `Coop.CollectNetworkPlayersForTheMission`
+- **Description**: Returns the first 3 network players to be used in a mission or script
+- **Output**:
+  - `%1d%` - **Player character 1** (Char)
+  - `%2d%` - **Player character 2** (Char)
+  - `%3d%` - **Player character 3** (Char)
+- **Example**:
+  ```csharp
+  $NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission();
+  FOR $temp_int = 0 to 2
+    if Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int]) // see the opcode below
+    then
+      Char.ClearTasks($NETWORK_PLAYER[$temp_int])
+      Char.ClearTasksImmediately($NETWORK_PLAYER[$temp_int])
+      Char.SetCoordinates($NETWORK_PLAYER[$temp_int], 2509.619, -1679.898, 13.5469)
+    end
+  end
+  ```
 
-0F03: coop_is_network_player_actor_valid %1d%
+### 1D03:
+- **Name**: `Coop.IsNetworkPlayerActorValid`
+- **Description**: Condition, returns true if the passed character is a network player and is connected to the server
+- **Input**:
+  - `%1d%` - **Character** (Char)
+- **Example**:
+  ```csharp
+  if Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[0])
+  then
+    Coop.AddChatMessage("$NETWORK_PLAYER[0] is here and ready to play")
+  end
+  ```
 
-0F04: coop_update_car_blip_for_network_player %1d% car %2d% is_friendly %3d% display %4d% color %5d% scale %6d%
-
-0F05: coop_remove_car_blip_for_network_player %1d% car %2d% 
